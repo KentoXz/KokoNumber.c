@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int target, guess, attempts = 0;
+
+    srand(time(NULL));
+    target = rand() % 100 + 1;
+
+    printf("🎲 เกมทายตัวเลข 🎲\n");
+    printf("ผมสุ่มเลข 1 - 100 ไว้แล้ว ลองทายดูสิ!\n");
+
+    while (1) {
+        printf("ป้อนตัวเลขที่คุณทาย (1 - 100): ");
+        scanf("%d", &guess);
+        attempts++;
+
+        if (guess < 1 || guess > 100) {
+            printf("❌ กรุณาเลือกเลขระหว่าง 1 - 100\n");
+        } else if (guess < target) {
+            printf("🔽 เล็กไป ลองใหม่\n");
+        } else if (guess > target) {
+            printf("🔼 ใหญ่ไป ลองใหม่\n");
+        } else {
+            printf("🎉 ถูกต้อง! เลขคือ %d\n", target);
+            printf("คุณใช้ไป %d ครั้ง\n", attempts);
+            break;
+        }
+    }
+
+    return 0;
+}
